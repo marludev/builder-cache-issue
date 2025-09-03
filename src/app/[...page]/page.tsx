@@ -7,9 +7,7 @@ const PUBLIC_API_KEY = process.env.NEXT_PUBLIC_BUILDER_API_KEY!;
 const getCachedTime = unstable_cache(
   async () => {
     const currentTime = new Date().toLocaleTimeString();
-    console.log(
-      `[Página de Prueba] Generando nuevo valor de caché: ${currentTime}`
-    );
+    console.log(`[new value]unique-key-for-time ${currentTime}`);
     return currentTime;
   },
   ["unique-key-for-time"], // Clave única
@@ -27,10 +25,16 @@ async function revalidateAction() {
 
 const getGlobalSettingsSDK = unstable_cache(
   async () => {
-    return fetchOneEntry({
+    const res = await fetchOneEntry({
       model: "global-settings",
       apiKey: PUBLIC_API_KEY,
     }).then((data) => data?.data);
+
+    console.log(
+      `[new value]global-settings-sdk ${res?.productCard.addToCartText}`
+    );
+
+    return res;
   },
   ["global-settings-sdk"],
   {
@@ -46,13 +50,16 @@ async function revalidateActionBuilderSDK() {
 
 const getGlobalSettings = unstable_cache(
   async () => {
-    return fetch(
+    const res = await fetch(
       "https://cdn.builder.io/api/v3/content/global-settings?apiKey=bdb8e969be7142d98f4b553f41f4ef66&cachebust=true&noCache=true"
     )
       .then((res) => res.json())
       .then((data) => {
         return data.results.at(0).data;
       });
+
+    console.log(`[new value]global-settings ${res?.productCard.addToCartText}`);
+    return res;
   },
   ["global-settings"],
   {
