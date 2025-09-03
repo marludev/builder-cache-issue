@@ -1,4 +1,8 @@
-import { fetchOneEntry, getBuilderSearchParams, fetchEntries } from "@builder.io/sdk-react-nextjs";
+import {
+  fetchEntries,
+  fetchOneEntry,
+  getBuilderSearchParams,
+} from "@builder.io/sdk-react-nextjs";
 import { RenderBuilderContent } from "../../components/builder";
 import SimpleProducts from "../../components/SimpleProducts/SimpleProducts";
 
@@ -15,13 +19,13 @@ export default async function DemoPage(props: PageProps) {
 
   // Fetch products data using fetchEntries
   const products = await fetchEntries({
-    model: 'products-data',
-    fields: 'data',
+    model: "products-data",
+    fields: "data",
     apiKey: PUBLIC_API_KEY,
   });
 
   // Console log the response
-  console.log('Products response:', products);
+  console.log("Products response:", products);
 
   const content = await fetchOneEntry({
     // Get the page content from Builder with the specified options
@@ -35,9 +39,9 @@ export default async function DemoPage(props: PageProps) {
     <div>
       {/* Render Builder.io content */}
       <RenderBuilderContent content={content} model={builderModelName} />
-      
+
       {/* Render products data directly */}
-      <SimpleProducts products={products as Product[]} />
+      <SimpleProducts products={products} />
     </div>
   );
 }
